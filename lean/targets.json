@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "245975ee620dda70addacaaeef59ac0610d5a82723080afdac0c735dadbca2ec",
-      "source": {
-        "revision": "d11a46746cfd3a60a1b9ec245e2f14e5e2259e37",
-        "path": "README.md",
-        "sha256": "640c83a541776ce48bbd0d5acc0873867fa562e7ee00d90addb190a44f89abda",
-        "authors": [
-          "Hengjian Li",
-          "Baisong Sun",
-          "Bei Zeng"
-        ],
-        "locator": "Statement, universal implication for Pauli measurement schemes, lines 9 to 20",
-        "prior_credit": "Zhang, Zhu and Zeng observed agreement in numerical searches. Li, Sun and Zeng formulated the general question and proved partial results. Yu stated the two quantifiers explicitly in the selected note."
-      },
       "reading": {
         "en": {
           "statement": "Let $n\\ge 1$ be an integer. Let $S$ contain the identity and be a subset of the tensor products of $n$ factors from $I,X,Y,Z$ with no extra phases. For a density matrix $\\rho$ put $M_S(\\rho)=(\\operatorname{Tr}(P\\rho))_{P\\in S}$. If $M_S$ is injective on all pure states, must $M_S(\\rho)=M_S(\\sigma)$ imply $\\rho=\\sigma$ for every pure state $\\rho$ and every density matrix $\\sigma$?",
@@ -37,7 +23,45 @@
           "title": "能区分所有纯态的泡利测量能否排除混态给出相同数据？",
           "value": "若答案为是，只要测量能区分所有纯态，就可以在密度矩阵的凸集上恢复任意纯态。反例则会揭示纯态与混态之间无法凭这些数据消除的歧义。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The empty register and any set omitting identity fail the stated guards. For one qubit with identity and Z only, the two X eigenstates have equal data and the premise fails. Their diagonal entries are both one half.",
+        "correspondence": {
+          "conclusion": "For every pure first argument and arbitrary state as second argument, agreeing on the same expectations forces equality of the two matrices.",
+          "correspondence": "Each string gives its sequence of factor labels and conversely each label gives that tensor with no phase. A density matrix in the computational basis is exactly a positive semidefinite matrix with trace one, and purity adds rank one. The trace of a product of two Hermitian matrices is real, so complex equality keeps precisely the observed data. Negating the implication yields a separating scheme, a pure state and a different state with its data. That state must be mixed by separation.",
+          "definitions": "A register basis index assigns a bit to each position. Labels zero through three select identity, X, Y and Z. In Y the upper right entry is minus i and the lower left is i. Multiplying local entries gives the tensor matrix in that basis. Equal traces on the selected labels express equality of the data.",
+          "hypotheses": "The number of qubits is positive. The set of labels includes the all-zero label. The premise universally quantifies both arguments in the rank-one part of the trace-one positive semidefinite cone.",
+          "reviewer": "site-review-P9Kxn-y6zxOmB_UtVSTIehKjsIk0Kk76vPlRqQ1wmCM",
+          "scope": "Every positive register size and every subset containing identity are tested, with no commutation, genericity or sampling assumptions.",
+          "source_statement": "The whole scheme must distinguish every two distinct pure states. Is every pure state then unique among all states with those data?"
+        },
+        "dependencies": "Mathlib provides finite products, matrix multiplication, trace, positivity and rank. Neither the spectral criterion nor any conjecture is assumed.",
+        "domains": "Labels use four choices and register indices use two choices per qubit. The matrices are complex, the rank is complex matrix rank and the data are exact expectation values.",
+        "evidence": {
+          "audit_sha256": "01b37586c9370ce8324c8995c8b74be1d9896896ca0b355b01ca1704e269a689",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2608628293eccd46bc278efc75f1fac107debff0598008ba0e3225fa07a8084c"
+        },
+        "nonvacuity": "For one qubit take all four labels. Trace and the Z expectation fix both diagonal entries. The X and Y expectations give twice the real part and minus twice the imaginary part of the upper off-diagonal entry. Hermiticity fixes the other entry, so both properties hold.",
+        "preparer": "site-publication-d11a46746cfd3a60a1b9ec245e2f14e5e2259e37",
+        "reviewer": "site-review-P9Kxn-y6zxOmB_UtVSTIehKjsIk0Kk76vPlRqQ1wmCM",
+        "source_sha256": "640c83a541776ce48bbd0d5acc0873867fa562e7ee00d90addb190a44f89abda",
+        "target_digest": "245975ee620dda70addacaaeef59ac0610d5a82723080afdac0c735dadbca2ec"
+      },
+      "source": {
+        "authors": [
+          "Hengjian Li",
+          "Baisong Sun",
+          "Bei Zeng"
+        ],
+        "locator": "Statement, universal implication for Pauli measurement schemes, lines 9 to 20",
+        "path": "README.md",
+        "prior_credit": "Zhang, Zhu and Zeng observed agreement in numerical searches. Li, Sun and Zeng formulated the general question and proved partial results. Yu stated the two quantifiers explicitly in the selected note.",
+        "revision": "d11a46746cfd3a60a1b9ec245e2f14e5e2259e37",
+        "sha256": "640c83a541776ce48bbd0d5acc0873867fa562e7ee00d90addb190a44f89abda"
+      },
+      "state": "ready",
+      "target_digest": "245975ee620dda70addacaaeef59ac0610d5a82723080afdac0c735dadbca2ec"
     }
   }
 }
