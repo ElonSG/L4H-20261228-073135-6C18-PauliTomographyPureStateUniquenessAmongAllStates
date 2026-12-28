@@ -9,5 +9,35 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261228-073135-6C18-PauliTomographyPureStateUniquenessAmongAllStates",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "245975ee620dda70addacaaeef59ac0610d5a82723080afdac0c735dadbca2ec",
+      "source": {
+        "revision": "d11a46746cfd3a60a1b9ec245e2f14e5e2259e37",
+        "path": "README.md",
+        "sha256": "640c83a541776ce48bbd0d5acc0873867fa562e7ee00d90addb190a44f89abda",
+        "authors": [
+          "Hengjian Li",
+          "Baisong Sun",
+          "Bei Zeng"
+        ],
+        "locator": "Statement, universal implication for Pauli measurement schemes, lines 9 to 20",
+        "prior_credit": "Zhang, Zhu and Zeng observed agreement in numerical searches. Li, Sun and Zeng formulated the general question and proved partial results. Yu stated the two quantifiers explicitly in the selected note."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $n\\ge 1$ be an integer. Let $S$ contain the identity and be a subset of the tensor products of $n$ factors from $I,X,Y,Z$ with no extra phases. For a density matrix $\\rho$ put $M_S(\\rho)=(\\operatorname{Tr}(P\\rho))_{P\\in S}$. If $M_S$ is injective on all pure states, must $M_S(\\rho)=M_S(\\sigma)$ imply $\\rho=\\sigma$ for every pure state $\\rho$ and every density matrix $\\sigma$?",
+          "title": "Do Pauli measurements that distinguish all pure states also rule out mixed alternatives?",
+          "value": "A positive answer would allow a convex search over density matrices for any pure target whenever the scheme distinguishes all pure states. A negative answer would exhibit an unavoidable ambiguity with a mixed state."
+        },
+        "zh": {
+          "statement": "设整数 $n\\ge 1$。从 $I,X,Y,Z$ 的所有 $n$ 重张量积中任取包含恒等算符的子集 $S$，不附加整体相位。对密度矩阵 $\\rho$ 定义 $M_S(\\rho)=(\\operatorname{Tr}(P\\rho))_{P\\in S}$。若 $M_S$ 在所有纯态上为单射，那么对任意纯态 $\\rho$ 和任意密度矩阵 $\\sigma$，是否都能由 $M_S(\\rho)=M_S(\\sigma)$ 推出 $\\rho=\\sigma$？",
+          "title": "能区分所有纯态的泡利测量能否排除混态给出相同数据？",
+          "value": "若答案为是，只要测量能区分所有纯态，就可以在密度矩阵的凸集上恢复任意纯态。反例则会揭示纯态与混态之间无法凭这些数据消除的歧义。"
+        }
+      }
+    }
+  }
 }
