@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For any integer $n\\ge 1$",
+      "id": "register",
+      "lean_fragment": "∀ (n : ℕ), 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "all tensor products",
+      "id": "factors",
+      "lean_fragment": "∏ a : Fin n, singlePauli (p a) (i a) (j a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "containing the identity",
+      "id": "scheme",
+      "lean_fragment": "∀ S : Set (PauliLabel n), (fun _ => 0) ∈ S",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "positive semidefinite with trace one",
+      "id": "state",
+      "lean_fragment": "ρ.PosSemidef ∧ ρ.trace = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "rank-one density matrix",
+      "id": "pure",
+      "lean_fragment": "registerState ρ ∧ ρ.rank = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Only these expectation values are supplied.",
+      "id": "data",
+      "lean_fragment": "∀ p ∈ S, (pauliObservable p * ρ).trace = (pauliObservable p * σ).trace",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "any two pure states with equal data are equal",
+      "id": "among-pure",
+      "lean_fragment": "registerPure ρ → registerPure σ → equalPauliData S ρ σ → ρ = σ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every pure $\\rho$ and every density matrix $\\sigma$",
+      "id": "among-all",
+      "lean_fragment": "registerPure ρ → registerState σ → equalPauliData S ρ σ → ρ = σ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "UDP implies UDA",
+      "id": "implication",
+      "lean_fragment": "pauliUDP S → pauliUDA S",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d11a46746cfd3a60a1b9ec245e2f14e5e2259e37",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement keeps one set of Pauli strings fixed and changes only the domain of the competing state.",
+      "credit": "Zhang, Zhu and Zeng reported numerical evidence. Li, Sun and Zeng proved special cases and asked the general question. Yu gave the selected formulation.",
+      "motivation": "Can a mixed preparation imitate a pure one when the measured Pauli expectations separate all pure preparations?",
+      "statement": "Let $n\\ge 1$ be an integer. Let $S$ contain the identity and be a subset of the tensor products of $n$ factors from $I,X,Y,Z$ with no extra phases. For a density matrix $\\rho$ put $M_S(\\rho)=(\\operatorname{Tr}(P\\rho))_{P\\in S}$. If $M_S$ is injective on all pure states, must $M_S(\\rho)=M_S(\\sigma)$ imply $\\rho=\\sigma$ for every pure state $\\rho$ and every density matrix $\\sigma$?",
+      "title": "Do Pauli measurements that distinguish all pure states also rule out mixed alternatives?"
+    },
+    "zh": {
+      "contribution": "形式化陈述固定同一组泡利串，只扩大与目标纯态比较的状态范围。",
+      "credit": "Zhang、Zhu 和 Zeng 报告了数值证据。Li、Sun 和 Zeng 证明了特例并提出一般问题。选用的表述出自 Yu。",
+      "motivation": "若泡利期望值能区分任意两个纯态，混态还能给出与某个纯态相同的数据吗？",
+      "statement": "设整数 $n\\ge 1$。从 $I,X,Y,Z$ 的所有 $n$ 重张量积中任取包含恒等算符的子集 $S$，不附加整体相位。对密度矩阵 $\\rho$ 定义 $M_S(\\rho)=(\\operatorname{Tr}(P\\rho))_{P\\in S}$。若 $M_S$ 在所有纯态上为单射，那么对任意纯态 $\\rho$ 和任意密度矩阵 $\\sigma$，是否都能由 $M_S(\\rho)=M_S(\\sigma)$ 推出 $\\rho=\\sigma$？",
+      "title": "能区分所有纯态的泡利测量能否排除混态给出相同数据？"
+    }
+  },
+  "repository": "lean4human/L4H-20261228-073135-6C18-PauliTomographyPureStateUniquenessAmongAllStates",
+  "review_scope": {
+    "boundary_cases": "The empty register and any set omitting identity fail the stated guards. For one qubit with identity and Z only, the two X eigenstates have equal data and the premise fails. Their diagonal entries are both one half.",
+    "correspondence": {
+      "conclusion": "For every pure first argument and arbitrary state as second argument, agreeing on the same expectations forces equality of the two matrices.",
+      "correspondence": "Each string gives its sequence of factor labels and conversely each label gives that tensor with no phase. A density matrix in the computational basis is exactly a positive semidefinite matrix with trace one, and purity adds rank one. The trace of a product of two Hermitian matrices is real, so complex equality keeps precisely the observed data. Negating the implication yields a separating scheme, a pure state and a different state with its data. That state must be mixed by separation.",
+      "definitions": "A register basis index assigns a bit to each position. Labels zero through three select identity, X, Y and Z. In Y the upper right entry is minus i and the lower left is i. Multiplying local entries gives the tensor matrix in that basis. Equal traces on the selected labels express equality of the data.",
+      "hypotheses": "The number of qubits is positive. The set of labels includes the all-zero label. The premise universally quantifies both arguments in the rank-one part of the trace-one positive semidefinite cone.",
+      "reviewer": "site-review-P9Kxn-y6zxOmB_UtVSTIehKjsIk0Kk76vPlRqQ1wmCM",
+      "scope": "Every positive register size and every subset containing identity are tested, with no commutation, genericity or sampling assumptions.",
+      "source_statement": "The whole scheme must distinguish every two distinct pure states. Is every pure state then unique among all states with those data?"
+    },
+    "dependencies": "Mathlib provides finite products, matrix multiplication, trace, positivity and rank. Neither the spectral criterion nor any conjecture is assumed.",
+    "domains": "Labels use four choices and register indices use two choices per qubit. The matrices are complex, the rank is complex matrix rank and the data are exact expectation values.",
+    "nonvacuity": "For one qubit take all four labels. Trace and the Z expectation fix both diagonal entries. The X and Y expectations give twice the real part and minus twice the imaginary part of the upper off-diagonal entry. Hermiticity fixes the other entry, so both properties hold.",
+    "preparer": "site-publication-d11a46746cfd3a60a1b9ec245e2f14e5e2259e37",
+    "reviewer": "site-review-P9Kxn-y6zxOmB_UtVSTIehKjsIk0Kk76vPlRqQ1wmCM",
+    "source_sha256": "640c83a541776ce48bbd0d5acc0873867fa562e7ee00d90addb190a44f89abda",
+    "target_digest": "245975ee620dda70addacaaeef59ac0610d5a82723080afdac0c735dadbca2ec"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hengjian Li",
+      "Baisong Sun",
+      "Bei Zeng"
+    ],
+    "locator": "Statement, universal implication for Pauli measurement schemes, lines 9 to 20",
+    "path": "README.md",
+    "prior_credit": "Zhang, Zhu and Zeng observed agreement in numerical searches. Li, Sun and Zeng formulated the general question and proved partial results. Yu stated the two quantifiers explicitly in the selected note.",
+    "revision": "d11a46746cfd3a60a1b9ec245e2f14e5e2259e37",
+    "sha256": "640c83a541776ce48bbd0d5acc0873867fa562e7ee00d90addb190a44f89abda"
+  },
+  "source_digest": "640c83a541776ce48bbd0d5acc0873867fa562e7ee00d90addb190a44f89abda",
+  "sources": {
+    "README.md": {
+      "sha256": "640c83a541776ce48bbd0d5acc0873867fa562e7ee00d90addb190a44f89abda"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.PosDef\nimport Mathlib.LinearAlgebra.Matrix.Rank\nimport Mathlib.LinearAlgebra.Matrix.Trace\nimport Mathlib.Data.Fintype.Pi\n\nopen scoped ComplexOrder\n\nabbrev QubitIndex (n : ℕ) := Fin n → Fin 2\nabbrev PauliLabel (n : ℕ) := Fin n → Fin 4\nabbrev RegisterMatrix (n : ℕ) := Matrix (QubitIndex n) (QubitIndex n) ℂ\n\nnoncomputable def singlePauli (k : Fin 4) (i j : Fin 2) : ℂ :=\n  if k = 0 then (if i = j then 1 else 0)\n  else if k = 1 then (if i = j then 0 else 1)\n  else if k = 2 then (if i = j then 0 else if i = 0 then -Complex.I else Complex.I)\n  else (if i ≠ j then 0 else if i = 0 then 1 else -1)\n\nnoncomputable def pauliObservable {n : ℕ} (p : PauliLabel n) : RegisterMatrix n :=\n  Matrix.of fun i j => ∏ a : Fin n, singlePauli (p a) (i a) (j a)\n\ndef registerState {n : ℕ} (ρ : RegisterMatrix n) : Prop :=\n  ρ.PosSemidef ∧ ρ.trace = 1\n\ndef registerPure {n : ℕ} (ρ : RegisterMatrix n) : Prop :=\n  registerState ρ ∧ ρ.rank = 1\n\ndef equalPauliData {n : ℕ} (S : Set (PauliLabel n)) (ρ σ : RegisterMatrix n) : Prop :=\n  ∀ p ∈ S, (pauliObservable p * ρ).trace = (pauliObservable p * σ).trace\n\ndef pauliUDP {n : ℕ} (S : Set (PauliLabel n)) : Prop :=\n  ∀ ρ σ : RegisterMatrix n, registerPure ρ → registerPure σ → equalPauliData S ρ σ → ρ = σ\n\ndef pauliUDA {n : ℕ} (S : Set (PauliLabel n)) : Prop :=\n  ∀ ρ σ : RegisterMatrix n, registerPure ρ → registerState σ → equalPauliData S ρ σ → ρ = σ\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 1 ≤ n → ∀ S : Set (PauliLabel n), (fun _ => 0) ∈ S → pauliUDP S → pauliUDA S\n",
+    "state": "preparing",
+    "target_digest": "245975ee620dda70addacaaeef59ac0610d5a82723080afdac0c735dadbca2ec"
+  },
+  "target_id": "proposition"
+}

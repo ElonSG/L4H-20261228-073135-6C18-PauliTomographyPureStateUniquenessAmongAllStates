@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Register size zero is excluded before the choice of the Pauli scheme. Size one is included.",
+      "clause": "register",
+      "conclusion": "The universal assertion therefore covers every positive register size without bounding the size from above.",
+      "definitions": "The computational index is a function from register positions into a two-element type, giving one bit per qubit.",
+      "dependencies": "The register uses finite function types. No spectral criterion or existence theorem is assumed in the target.",
+      "hypotheses": "The independent lower-bound guard is one. The representation itself remains definable at register size zero.",
+      "nonvacuity": "The one-qubit full scheme satisfies both uniqueness properties by direct inversion of four matrix entries.",
+      "quantifiers": "The outer universal quantifier varies the natural number of qubits before any measurement set or density matrix is chosen.",
+      "scope_and_credit": "The positive-size quantifier is present at line 9 of the licensed Statement and in the independent source question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At just one position the product is the local entry. The all-zero tuple gives the identity at every size.",
+      "clause": "factors",
+      "conclusion": "The tensor entry is the product of the local entries and supplies exactly the ordered tensor product.",
+      "definitions": "The four local cases give the identity, the off-diagonal exchange, the imaginary exchange with opposite signs, and the diagonal sign matrix.",
+      "dependencies": "Lean verifies local and product Hermiticity and independently verifies the all-zero label gives the identity.",
+      "hypotheses": "There is no extra scalar phase and the row and column share the same bit-position indexing.",
+      "nonvacuity": "The one-qubit imaginary matrix has upper-right entry minus i and lower-left entry plus i, checked in the input convention.",
+      "quantifiers": "All four phase-free factor labels are independently available at each position in a register of the fixed size.",
+      "scope_and_credit": "These are the unphased factors in the source Statement, with labels only an encoding of their fixed order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The set containing only identity is allowed; omission of identity falls outside the quantified guard.",
+      "clause": "scheme",
+      "conclusion": "One and the same set is used by both uniqueness predicates, including all of its measured observables.",
+      "definitions": "The measurement set is represented by a predicate on finite phase-free strings and the identity by the constant zero label.",
+      "dependencies": "Finiteness comes from the label type. The target does not assume spanning, commutation or genericity.",
+      "hypotheses": "The identity belongs to the set. There is no assumption that any nonidentity label is retained.",
+      "nonvacuity": "The full one-qubit set contains identity and has uniqueness. Retaining identity and the diagonal sign observable admits a collision.",
+      "quantifiers": "For each positive size the universal set quantifier allows every subset of the complete Pauli label type.",
+      "scope_and_credit": "This is the fixed subset with identity from line 9 of the licensed Statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero matrix fails the trace guard. By contrast, the lower-rank orthogonal projectors are included.",
+      "clause": "state",
+      "conclusion": "The consequent ranges its second argument over all such states, including every mixed state.",
+      "definitions": "A state is exactly a positive semidefinite matrix of trace one, which supplies Hermiticity through Mathlib.",
+      "dependencies": "Positivity uses Mathlib's matrix definition and no spectral decomposition is needed in the target.",
+      "hypotheses": "No state is presumed pure until the rank-one predicate is applied separately. The trace equality normalizes the PSD cone.",
+      "nonvacuity": "The two normalized one-qubit outer products checked for the collision are positive semidefinite with trace one.",
+      "quantifiers": "Both state arguments range over complex square matrices on the entire chosen computational basis.",
+      "scope_and_credit": "This is precisely the density-matrix domain of the statement and its UDA definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-rank matrix is excluded. A mixed state within this domain fails the complex rank-one test.",
+      "clause": "pure",
+      "conclusion": "An arbitrary matrix of rank one alone cannot be used as a pure input without the state predicate.",
+      "definitions": "Purity is state membership together with complex matrix rank exactly one.",
+      "dependencies": "The local verification uses a nonzero singleton minor to certify rank at least one and the outer product to bound rank above.",
+      "hypotheses": "Trace one and positive semidefiniteness remain required when the rank-one condition is imposed.",
+      "nonvacuity": "Both explicit normalized one-qubit projectors for the plus and minus states satisfy the frozen pure predicate.",
+      "quantifiers": "The pure predicate applies to both arguments in UDP and to the first argument in UDA.",
+      "scope_and_credit": "The rank-one requirement is stated in line 15 and used verbatim by both definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For identity alone the measured value is trace one. When only identity and Z are kept, the plus and minus states agree.",
+      "clause": "data",
+      "conclusion": "By checked Hermiticity and trace cyclicity these traces are real. Lean verifies equivalence with real-part comparisons.",
+      "definitions": "It compares the traces of products against the corresponding same Pauli observable in both states.",
+      "dependencies": "The trace identity for a conjugate transpose and trace cyclicity give reality without numeric tolerance or assumption.",
+      "hypotheses": "Both matrices in the comparison are density matrices when the comparison is used by UDP or UDA.",
+      "nonvacuity": "All four one-qubit expectations reconstruct the entire matrix. This direct calculation checks both off-diagonal signs.",
+      "quantifiers": "The data comparison is universal over precisely those labels belonging to the fixed set, and over no other labels.",
+      "scope_and_credit": "The formula is the complete data in the boxed equation at lines 11 to 13 of the original Statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The one-qubit identity-and-Z scheme fails UDP by the two checked unequal pure projectors.",
+      "clause": "among-pure",
+      "conclusion": "Whenever two pure states agree on all retained traces, they are equal as complex matrices.",
+      "definitions": "Both inputs satisfy the frozen rank-one positive-semidefinite trace-one predicate, and data equality is trace equality on the same set.",
+      "dependencies": "The argument is definitional. The finite endpoint uses exact algebra and the checked projector collision.",
+      "hypotheses": "The antecedent requires separation of all pairs. Recovery for one chosen pure target cannot establish it.",
+      "nonvacuity": "For all four one-qubit labels the directly proved injectivity implies UDP even without using positivity.",
+      "quantifiers": "For one fixed scheme the antecedent universally quantifies every pair of its pure preparations.",
+      "scope_and_credit": "This implements the whole-scheme UDP definition of line 17 and preserves the distinction from Wu et al.'s target-specific notion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A competing pure state is a special case, and Lean checks UDA implies UDP for any scheme.",
+      "clause": "among-all",
+      "conclusion": "If their data coincide, the density matrices must coincide, so an indistinguishable mixed state would refute UDA.",
+      "definitions": "The pure input carries the additional rank-one test. The second input is any PSD matrix at trace one.",
+      "dependencies": "No uniqueness among mixed pairs is asserted and no solver availability premise is used.",
+      "hypotheses": "The two inputs must agree on all expectations for the same fixed chosen set before equality is required.",
+      "nonvacuity": "The full one-qubit set is UDA by equality of the four trace values, without even using the state assumptions.",
+      "quantifiers": "For a fixed scheme the consequent quantifies every pure target and every density matrix as a possible second input.",
+      "scope_and_credit": "This is the line 18 definition. Li, Sun and Zeng similarly give the whole-scheme statement as the first paragraph of Section VI.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Small cases and commuting omitted support do not exhaust the quantifiers. The assigned theorem does not include those restrictions.",
+      "clause": "implication",
+      "conclusion": "Lean checks that negating the exact target yields a pure and a genuinely mixed witness because a second pure state would contradict UDP.",
+      "definitions": "The antecedent and consequent use the same exact Pauli constructors, state domain and trace data function.",
+      "dependencies": "The frozen target assumes no spectral or convex theorem, and the local audit proves only semantics and the stated boundary cases.",
+      "hypotheses": "To disprove it a scheme must satisfy universal pure-state separation and exhibit an indistinguishable distinct state.",
+      "nonvacuity": "The full one-qubit case holds, while the partial one exposes failure of the antecedent, so the implication score is not an encoding tautology.",
+      "quantifiers": "The implication is required for all positive register sizes and every subset containing identity, with two fixed predicates per set.",
+      "scope_and_credit": "Yu's licensed Statement selects the question already asked by Li, Sun and Zeng in fixed arXiv version one, Section VI.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2608628293eccd46bc278efc75f1fac107debff0598008ba0e3225fa07a8084c",
+  "repository": "lean4human/L4H-20261228-073135-6C18-PauliTomographyPureStateUniquenessAmongAllStates",
+  "reviewer_operation": "site-review-P9Kxn-y6zxOmB_UtVSTIehKjsIk0Kk76vPlRqQ1wmCM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "All parts of the licensed selected Statement are represented. The finite nonempty register, four phase-free factors and identity-bearing scheme come before both uniqueness predicates. Trace-one positive semidefinite matrices and their rank-one subset define the two domains. The same measured traces occur on each side, and the implication has the exact direction and global quantifiers. Separate nearby physics and numerical context does not add a premise to this statement.",
+  "source_digest": "640c83a541776ce48bbd0d5acc0873867fa562e7ee00d90addb190a44f89abda",
+  "target_id": "proposition"
+}
