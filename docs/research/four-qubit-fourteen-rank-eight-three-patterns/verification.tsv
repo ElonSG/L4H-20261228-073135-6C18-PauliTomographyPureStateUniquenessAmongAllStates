@@ -1,0 +1,13 @@
+module	strict_compile_exit	leanchecker_exit
+PrincipalBlockCoupling	0	0
+CubeBlockMass	0	0
+FourteenDiamondRadius	0	0
+FourteenAlignedDiamond	0	0
+FourteenDiamondTransport	0	0
+FourteenDiamondGraph	0	0
+FourteenStarRadius	0	0
+FourteenStarGraph	0	0
+FourteenSquareRadius	0	0
+FourteenSquareGraph	0	0
+FourteenAllActiveShapes	0	0
+FourteenRemoveSevenFourRow	0	0

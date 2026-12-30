@@ -1,0 +1,33 @@
+'PauliTomography.FourteenDiamond.psd_principal_block_coupling_det_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PauliTomography.CubeMass.two_colour_blocks_not_one_positive_of_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PauliTomography.CubeMass.two_colour_blocks_not_one_positive_with_couplings' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PauliTomography.FourteenDiamond.diamond_four_term_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.FourteenDiamond.aligned_diamond_not_one_positive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PauliTomography.FourteenDiamond.fourteen_rank_eight_uda_of_seven_and_diamond' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PauliTomography.FourteenDiamond.fourteen_rank_eight_uda_of_induced_diamond' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PauliTomography.FourteenDiamond.star_four_term_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.FourteenDiamond.fourteen_rank_eight_uda_of_induced_star' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PauliTomography.FourteenDiamond.cycle_four_term_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.FourteenDiamond.fourteen_rank_eight_uda_of_induced_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PauliTomography.FourteenDiamond.fourteen_rank_eight_uda_of_induced_four_without_isolates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PauliTomography.FourteenDiamond.four_qubit_rank_eight_fourteen_three_graph_patterns' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
