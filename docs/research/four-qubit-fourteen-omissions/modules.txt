@@ -1,0 +1,9 @@
+MatchingTutteDeficiency
+OrthogonalMatchingDimension
+FourteenTuttePatternCounts
+TutteComponentCounts
+FourteenSymplecticGraphPatterns
+FourteenFrozenBoundary
+FourteenCubeExclusion
+FourteenCubeExample
+FourteenCubeCharacterCount

@@ -1,0 +1,17 @@
+'PauliTomography.fourteen_cube_example_udp_implies_uda' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.fourteen_cube_example_omits_zero_sum_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.fourteen_cube_example_omits_anticommuting_pair' depends on axioms: [propext,
+ Classical.choice,
+'PauliTomography.four_qubit_uda_fourteen_cube_of_measured_chars' depends on axioms: [propext,
+ Classical.choice,
+'PauliTomography.identity_retained_at_fourteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.all_fourteen_kernel_coordinates_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.four_qubit_omissions_ge_nine_add_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.four_qubit_rank_eight_fourteen_graph_patterns' depends on axioms: [propext,
+ Classical.choice,
+'PauliTomography.fourteen_symplectic_graph_patterns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.fourteen_tutte_pattern_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.matching_tutte_deficiency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.orthogonal_matching_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.component_sizes_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.fourteen_cube_excluded_character_sets_count' depends on axioms: [propext, Classical.choice, Quot.sound]
