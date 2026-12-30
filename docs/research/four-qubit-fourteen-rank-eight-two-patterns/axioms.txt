@@ -1,0 +1,12 @@
+'PauliTomography.walsh_support_le_three_abs_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.walsh_axis_radius_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.FourteenFive.aligned_five_not_one_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.FourteenFive.fourteen_rank_eight_uda_of_six_and_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PauliTomography.FourteenFive.fourteen_rank_eight_uda_of_induced_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PauliTomography.FourteenFive.four_qubit_rank_eight_fourteen_two_graph_patterns' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
