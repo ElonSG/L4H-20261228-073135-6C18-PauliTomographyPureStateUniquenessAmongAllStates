@@ -1,0 +1,14 @@
+IdlePauliAlignment.lean:70:12: error(lean.unknownIdentifier): Unknown identifier `omitted_rank_add_orthogonal_ge_span`
+IdlePauliAlignment.lean:57:59: error: unsolved goals
+S : Set (PauliLabel 4)
+hRank : (omittedCommutationMatrix S).rank = 6
+W : Submodule (ZMod 2) (BinaryPauli 4) := omittedBinarySpan S
+V : Submodule (ZMod 2) (BinaryPauli 4) := (pauliBilinForm 4).orthogonal W
+E : BinaryPauli 4 →ₗ[ZMod 2] ↥(omittedLabels S) → ZMod 2 := binaryEvaluation fun p => (frozenBinaryEquiv 4) ↑p
+L : ↥W →ₗ[ZMod 2] ↥(omittedLabels S) → ZMod 2 := E ∘ₗ W.subtype
+hr : Module.finrank (ZMod 2) ↥L.range = 6
+hdim : Module.finrank (ZMod 2) ↥L.range + Module.finrank (ZMod 2) ↥L.ker = Module.finrank (ZMod 2) ↥W
+hV : Module.finrank (ZMod 2) ↥V = 8 - Module.finrank (ZMod 2) ↥W
+⊢ Module.finrank (ZMod 2) ↥(omittedBinarySpan S) = 6 ∨ Module.finrank (ZMod 2) ↥(omittedBinarySpan S) = 7
+'PauliTomography.exists_idle_pair_of_rank_six_span_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.exists_idle_clifford_alignment' depends on axioms: [propext, Classical.choice, Quot.sound]

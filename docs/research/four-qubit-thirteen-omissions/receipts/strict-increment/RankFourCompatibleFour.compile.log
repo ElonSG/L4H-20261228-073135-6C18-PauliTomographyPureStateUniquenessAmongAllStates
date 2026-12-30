@@ -1,0 +1,2 @@
+'PauliTomography.compatible_fibre_of_no_four_pairs_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.compatible_fibre_of_no_four_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+'PauliTomography.positiveCount_physical_block_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.activeCentralExpansion_eq_blockDiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]

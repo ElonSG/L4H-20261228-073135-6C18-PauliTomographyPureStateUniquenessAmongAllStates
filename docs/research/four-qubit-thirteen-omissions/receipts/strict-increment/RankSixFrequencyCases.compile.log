@@ -1,0 +1,2 @@
+'PauliTomography.rankSix_bad_baseline_exactly_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.rank_six_extras_commute' depends on axioms: [propext, Classical.choice, Quot.sound]

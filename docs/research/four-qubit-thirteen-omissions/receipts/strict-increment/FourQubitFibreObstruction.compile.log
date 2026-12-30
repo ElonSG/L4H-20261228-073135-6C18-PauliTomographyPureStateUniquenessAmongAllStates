@@ -1,0 +1,9 @@
+'PauliTomography.no_physical_one_positive_of_unique_complete_fibre' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PauliTomography.no_normal_form_one_positive_of_unique_complete_fibre' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PauliTomography.no_normal_form_one_positive_of_unique_compatible_fibre' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

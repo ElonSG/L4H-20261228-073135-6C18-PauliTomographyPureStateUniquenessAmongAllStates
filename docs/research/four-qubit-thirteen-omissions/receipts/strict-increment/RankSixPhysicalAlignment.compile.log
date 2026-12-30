@@ -1,0 +1,2 @@
+'PauliTomography.exists_three_active_clifford_of_span_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.threeActiveCentralLabel_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]

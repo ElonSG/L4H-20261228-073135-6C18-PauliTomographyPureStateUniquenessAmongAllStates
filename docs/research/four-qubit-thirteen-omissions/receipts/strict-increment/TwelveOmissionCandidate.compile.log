@@ -1,0 +1,3 @@
+'PauliTomography.commutation_rank_support_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.four_qubit_exactly_twelve_rank_four_or_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.four_qubit_exactly_twelve_has_three_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]

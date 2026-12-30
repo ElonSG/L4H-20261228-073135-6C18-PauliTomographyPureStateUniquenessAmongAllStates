@@ -1,0 +1,4 @@
+'PauliTomography.idle_form_no_one_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.no_four_qubit_separation_of_rank_six_span_six' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

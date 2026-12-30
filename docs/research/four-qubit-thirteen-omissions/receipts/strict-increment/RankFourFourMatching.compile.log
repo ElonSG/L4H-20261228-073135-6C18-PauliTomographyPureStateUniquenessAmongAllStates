@@ -1,0 +1,4 @@
+'PauliTomography.nearFirst_card_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.exists_colour_with_at_most_three_other_labels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

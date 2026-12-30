@@ -1,0 +1,2 @@
+'PauliTomography.three_active_kernel_eq_assembly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.threeActiveBlock_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]

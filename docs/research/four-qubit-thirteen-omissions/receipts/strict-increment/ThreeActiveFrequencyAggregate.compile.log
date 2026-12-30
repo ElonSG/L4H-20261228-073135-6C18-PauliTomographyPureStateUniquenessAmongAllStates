@@ -1,0 +1,1 @@
+'PauliTomography.three_active_frequency_aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]

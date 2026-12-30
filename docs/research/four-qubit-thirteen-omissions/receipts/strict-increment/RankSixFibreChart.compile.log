@@ -1,0 +1,2 @@
+'PauliTomography.exists_active_basis_for_rank_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.rankSixChart_no_four' depends on axioms: [propext, Classical.choice, Quot.sound]

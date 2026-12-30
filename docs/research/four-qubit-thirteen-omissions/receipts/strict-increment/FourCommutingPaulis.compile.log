@@ -1,0 +1,4 @@
+'PauliTomography.commuting_four_has_binary_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.three_active_small_support_forces_affine_quartet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

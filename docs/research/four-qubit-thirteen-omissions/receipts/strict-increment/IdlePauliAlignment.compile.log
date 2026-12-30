@@ -1,0 +1,2 @@
+'PauliTomography.exists_idle_pair_of_rank_six_span_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.exists_idle_clifford_alignment' depends on axioms: [propext, Classical.choice, Quot.sound]
