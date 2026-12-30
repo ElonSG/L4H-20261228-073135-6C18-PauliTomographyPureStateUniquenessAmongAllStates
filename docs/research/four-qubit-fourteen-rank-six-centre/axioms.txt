@@ -1,0 +1,6 @@
+'PauliTomography.no_four_qubit_rank_six_separation_retained_centre_fourteen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PauliTomography.four_qubit_fourteen_rank_six_separation_omits_centre' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
