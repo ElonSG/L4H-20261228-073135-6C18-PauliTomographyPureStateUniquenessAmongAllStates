@@ -1,0 +1,16 @@
+import RankSixTutteOrbitOutside
+import RankSixFastFrequency
+
+namespace PauliTomography
+
+set_option maxRecDepth 80000 in
+set_option maxHeartbeats 0 in
+theorem rankSixOrbitSlice09R3M00M11Q000Q045 :
+    verifyRankSixTutteOrbitSliceAcc List.cons (verifyRankSixPackedTutteLeaf 694)
+      (1 :: sixTuttePackedCore) 3 ⟨9,by decide⟩
+      ⟨0,11,0,45⟩ = true := by
+  decide +kernel
+
+end PauliTomography
+
+#print axioms PauliTomography.rankSixOrbitSlice09R3M00M11Q000Q045
