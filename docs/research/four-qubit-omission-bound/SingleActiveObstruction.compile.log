@@ -1,0 +1,1 @@
+'PauliTomography.no_single_active_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]

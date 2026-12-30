@@ -1,0 +1,4 @@
+'PauliTomography.rank_eq_positiveCount_add_negativeCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.inertia_le_ranks_of_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.positive_negative_counts_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.exists_normalized_spectral_parts' depends on axioms: [propext, Classical.choice, Quot.sound]

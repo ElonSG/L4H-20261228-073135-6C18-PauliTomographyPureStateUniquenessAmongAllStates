@@ -1,0 +1,6 @@
+'PauliTomography.pairing_eq_zero_of_complete_fibres' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.not_udp_of_two_complete_fibres' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.unique_complete_fibre_of_udp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.no_normal_form_one_positive_of_complete_fibre' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

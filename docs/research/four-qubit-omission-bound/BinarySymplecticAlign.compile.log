@@ -1,0 +1,6 @@
+'PauliTomography.binaryTransvection_preserves_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.exists_binary_transvection_chain_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.exists_binary_transvection_chain_map_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.exists_binary_transvection_chain_map_orthogonal_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

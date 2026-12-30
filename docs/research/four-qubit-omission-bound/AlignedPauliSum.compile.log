@@ -1,0 +1,5 @@
+'PauliTomography.positiveCount_active_pauli_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.active_sum_eq_zero_of_one_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.aligned_sum_eq_zero_of_unique_complete_fibre' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

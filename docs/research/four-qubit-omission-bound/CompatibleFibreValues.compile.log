@@ -1,0 +1,2 @@
+'PauliTomography.exists_map_for_basis_and_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.exists_map_for_three_singleton_colours' depends on axioms: [propext, Classical.choice, Quot.sound]

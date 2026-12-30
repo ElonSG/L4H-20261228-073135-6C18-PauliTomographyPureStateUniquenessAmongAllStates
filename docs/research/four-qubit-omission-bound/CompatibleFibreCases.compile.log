@@ -1,0 +1,7 @@
+'PauliTomography.compatible_fibre_selection_two_neighbours' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.compatible_fibre_selection_one_neighbour_two_colours' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PauliTomography.compatible_fibre_selection_one_neighbour_three_colours' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

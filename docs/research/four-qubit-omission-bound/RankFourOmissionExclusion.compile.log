@@ -1,0 +1,4 @@
+'PauliTomography.four_qubit_support_ge_twelve_of_commutation_rank_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PauliTomography.four_qubit_small_omissions_rank_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]

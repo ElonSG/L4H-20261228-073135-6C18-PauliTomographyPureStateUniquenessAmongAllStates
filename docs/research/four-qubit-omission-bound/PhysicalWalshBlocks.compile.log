@@ -1,0 +1,8 @@
+'PauliTomography.physicalBlock_observable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.observable_cross_block_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.physicalBlock_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.physicalBlock_walsh_recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.physicalBlock_walsh_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.blockDiagonal_trace_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.blockDiagonal_observable_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.blockDiagonal_transverse_pairing_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

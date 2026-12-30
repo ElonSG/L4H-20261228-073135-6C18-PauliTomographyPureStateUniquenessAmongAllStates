@@ -1,0 +1,2 @@
+'PauliTomography.singleActive_embed_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.singleActive_pair_rank_trace' depends on axioms: [propext, Classical.choice, Quot.sound]

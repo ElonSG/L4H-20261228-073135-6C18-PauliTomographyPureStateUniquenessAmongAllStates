@@ -1,0 +1,2 @@
+'PauliTomography.exists_binary_align_central_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.exists_single_active_clifford' depends on axioms: [propext, Classical.choice, Quot.sound]

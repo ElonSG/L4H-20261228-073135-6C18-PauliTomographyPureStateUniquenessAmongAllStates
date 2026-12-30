@@ -1,0 +1,6 @@
+'PauliTomography.exists_point_mass_preserving_sign_constraints' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PauliTomography.exists_point_mass_preserving_missing_coefficients' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

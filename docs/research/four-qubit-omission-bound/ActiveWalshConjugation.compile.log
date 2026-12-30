@@ -1,0 +1,2 @@
+'PauliTomography.activePauliLabel_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.exists_walsh_pauli_conjugation' depends on axioms: [propext, Classical.choice, Quot.sound]

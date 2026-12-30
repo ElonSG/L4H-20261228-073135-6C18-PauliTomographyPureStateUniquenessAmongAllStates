@@ -1,0 +1,4 @@
+'PauliTomography.commutationPairing_eq_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.physicalFibreLabel_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.no_three_physical_fibre_pairs_of_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.physical_active_span_of_original_rank_four' depends on axioms: [propext, Classical.choice, Quot.sound]

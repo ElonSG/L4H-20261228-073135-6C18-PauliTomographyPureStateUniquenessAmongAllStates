@@ -1,0 +1,7 @@
+'PauliTomography.exists_equal_data_of_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.kernel_iff_vanishing_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.pauliUDP_iff_no_rank_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.pauliUDA_iff_inertia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.pauliUDP_implies_pauliUDA_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.exists_one_positive_kernel_of_udp_not_uda' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.wishpool_target_iff_kernel_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]

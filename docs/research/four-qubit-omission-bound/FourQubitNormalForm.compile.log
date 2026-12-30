@@ -1,0 +1,2 @@
+'PauliTomography.exists_normal_form_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.pauliUDA_of_udp_central_normal_form' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+'PauliTomography.exists_active_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.compatible_fibre_of_any_complete_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
