@@ -1,0 +1,8 @@
+'PauliTomography.CubeCompletion.axis_one_example_udp_implies_uda' depends on axioms: [propext,
+ Classical.choice,
+'PauliTomography.CubeCompletion.four_qubit_uda_fourteen_cube_common_odd_axis' depends on axioms: [propext,
+ Classical.choice,
+'PauliTomography.CubeCompletion.four_qubit_uda_fourteen_standard_coordinate_cube' depends on axioms: [propext,
+ Classical.choice,
+'PauliTomography.pauliUDP_permute_qubits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.pauliUDA_permute_qubits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
