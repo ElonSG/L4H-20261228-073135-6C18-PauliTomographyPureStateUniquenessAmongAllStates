@@ -1,0 +1,4 @@
+'PauliTomography.first_separated_thirteen_uda' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.third_separated_thirteen_uda' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.first_separated_thirteen_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.third_separated_thirteen_card' depends on axioms: [propext, Classical.choice, Quot.sound]

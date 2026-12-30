@@ -1,0 +1,10 @@
+ThirteenOmissionRank
+RankFourOneNeighbourTrace
+RankFourThirteenOneNeighbour
+TensorSumInertia
+ThreeActiveTensorExclusion
+SeparatedThirteenCandidates
+FiveCompleteCommuting
+RetainedCentreThirteen
+AffineFourBlockInertia
+AffineThirteenCandidate

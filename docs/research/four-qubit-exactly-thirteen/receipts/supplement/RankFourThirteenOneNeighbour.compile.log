@@ -1,0 +1,3 @@
+'PauliTomography.pauliUDA_of_thirteen_first_full_one_neighbour' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
