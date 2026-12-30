@@ -1,0 +1,8 @@
+FourteenThreeWalshRadius
+FourteenWalshSignCoverage
+CubeSurvivorAudit
+CubeBlockMass
+CubePauliBlocks
+CubeDiagonalWalsh
+CubeCommonOddExclusion
+CubeCommonOddExample

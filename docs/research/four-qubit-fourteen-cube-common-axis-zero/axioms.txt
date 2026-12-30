@@ -1,0 +1,17 @@
+'PauliTomography.CubeMass.two_colour_blocks_not_one_positive_of_mass' depends on axioms: [propext,
+ Classical.choice,
+'PauliTomography.CubeCompletion.fixed_flip_has_sixteen_pauli_labels' depends on axioms: [propext,
+ Classical.choice,
+'PauliTomography.CubeCompletion.commonOddExample_udp_implies_uda' depends on axioms: [propext,
+ Classical.choice,
+'PauliTomography.CubeCompletion.four_qubit_uda_fourteen_cube_common_odd_axis_zero' depends on axioms: [propext,
+ Classical.choice,
+'PauliTomography.CubeCompletion.actual_odd_diagonal_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.CubeCompletion.cube_diagonal_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.CubeCompletion.cube_zero_cross_of_colour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.CubeCompletion.cube_same_tail_off_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.CubeCompletion.unique_common_odd_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.CubeCompletion.fresh_survivor_audit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.threeWalshBlockRadii_total_gt_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.block_trace_budget_of_total_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.walshThreeRadius_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
