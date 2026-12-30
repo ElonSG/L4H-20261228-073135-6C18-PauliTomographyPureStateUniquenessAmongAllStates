@@ -1,0 +1,5 @@
+'PauliTomography.positiveCount_principal_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.eight_block_trace_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.eight_sparse_blocks_not_one_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.two_positive_diagonal_have_nonzero_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.zero_column_of_nonadjacent_zero_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]

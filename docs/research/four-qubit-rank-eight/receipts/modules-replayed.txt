@@ -1,0 +1,23 @@
+Target.lean: OK
+lean/RankEightAlign.lean: OK
+lean/RankEightBoundary.lean: OK
+lean/RankEightCube.lean: OK
+lean/RankEightGraph.lean: OK
+lean/RankEightPauliCube.lean: OK
+lean/RankEightPauliEntries.lean: OK
+lean/RankEightSingleActive.lean: OK
+lean/RankEightSpectralPrimitives.lean: OK
+lean/RankEightSupport.lean: OK
+lean/RankEightTripleRadius.lean: OK
+modules.txt: OK
+replay.sh: OK
+RankEightGraph
+RankEightSpectralPrimitives
+RankEightSupport
+RankEightAlign
+RankEightCube
+RankEightPauliEntries
+RankEightPauliCube
+RankEightTripleRadius
+RankEightSingleActive
+RankEightBoundary
