@@ -1,0 +1,4 @@
+'_private.ThreePairTutteCover.0.PauliTomography.augmented_perfect_gives_four_pairs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PauliTomography.matching_three_independent_nine' depends on axioms: [propext, Classical.choice, Quot.sound]

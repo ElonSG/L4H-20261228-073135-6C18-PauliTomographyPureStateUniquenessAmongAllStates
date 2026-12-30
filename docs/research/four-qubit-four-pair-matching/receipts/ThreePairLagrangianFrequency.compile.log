@@ -1,0 +1,1 @@
+'PauliTomography.three_pair_lagrangian_frequency_or_quartet' depends on axioms: [propext, Classical.choice, Quot.sound]

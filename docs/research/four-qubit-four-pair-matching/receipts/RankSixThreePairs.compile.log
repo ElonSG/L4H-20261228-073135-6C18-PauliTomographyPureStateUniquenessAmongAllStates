@@ -1,0 +1,9 @@
+'_private.RankSixThreePairs.0.PauliTomography.noncentral_support_has_lagrangian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PauliTomography.aligned_rank_six_thirteen_no_four_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.four_qubit_rank_six_thirteen_has_four_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.four_qubit_thirteen_separation_matching_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PauliTomography.four_qubit_matching_number_four_at_thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
