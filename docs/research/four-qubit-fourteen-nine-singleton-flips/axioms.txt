@@ -1,0 +1,17 @@
+'PauliTomography.sparse_triangle_free_flips_common_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.SparsePauli.fourteen_separation_sparse_triangle_free_common_odd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PauliTomography.SparsePauli.fourteen_rank_eight_nine_diagonals_common_odd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PauliTomography.SparsePauli.fourteen_rank_eight_nine_commuting_flip_alternatives' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PauliTomography.SparsePauli.fourteen_rank_eight_nine_singletons_flip_alternatives' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PauliTomography.SparsePauli.duplicate_flip_example_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.SparsePauli.duplicate_flip_example_udp_implies_uda' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

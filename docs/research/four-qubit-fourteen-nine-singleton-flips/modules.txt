@@ -1,0 +1,4 @@
+SparseFlipWalsh
+FourteenSparseFlipWalsh
+NineSingletonFlips
+DuplicateFlipExample
