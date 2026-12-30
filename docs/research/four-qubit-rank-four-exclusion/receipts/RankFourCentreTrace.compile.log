@@ -1,0 +1,6 @@
+'PauliTomography.rank_four_thirteen_aligned_more_than_one_omitted_centre' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PauliTomography.rank_four_thirteen_aligned_all_centres_omitted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

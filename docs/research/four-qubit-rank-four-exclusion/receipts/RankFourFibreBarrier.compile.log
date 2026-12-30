@@ -1,0 +1,7 @@
+'PauliTomography.rank_four_barrier_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.rank_four_barrier_spanning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.rank_four_barrier_commutation_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.rank_four_barrier_unique_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.rank_four_barrier_no_compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.rank_four_barrier_matching_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.rank_four_barrier_uda' depends on axioms: [propext, Classical.choice, Quot.sound]

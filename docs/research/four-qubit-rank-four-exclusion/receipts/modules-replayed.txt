@@ -1,0 +1,13 @@
+Target.lean: OK
+lean/RankFourCentreTrace.lean: OK
+lean/RankFourFibreBarrier.lean: OK
+lean/RankFourThreeCentres.lean: OK
+lean/RankFourUniqueComplete.lean: OK
+lean/ThirteenOmissionRankSixOnly.lean: OK
+modules.txt: OK
+replay.sh: OK
+RankFourUniqueComplete
+RankFourCentreTrace
+RankFourThreeCentres
+RankFourFibreBarrier
+ThirteenOmissionRankSixOnly

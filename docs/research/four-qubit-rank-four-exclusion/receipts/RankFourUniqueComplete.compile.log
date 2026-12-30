@@ -1,0 +1,12 @@
+'PauliTomography.rank_four_thirteen_aligned_at_most_one_complete_fibre' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PauliTomography.rank_four_thirteen_aligned_unique_complete_fibre' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PauliTomography.rank_four_thirteen_aligned_no_compatible_fibre' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PauliTomography.four_qubit_thirteen_rank_four_unique_complete_fibre' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
