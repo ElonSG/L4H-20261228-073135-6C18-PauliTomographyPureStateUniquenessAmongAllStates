@@ -8,3 +8,7 @@
 'PauliTomography.FourteenDiamond.fourteen_rank_eight_uda_of_induced_diamond' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'PauliTomography.FourteenDiamond.star_four_term_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.FourteenDiamond.fourteen_rank_eight_uda_of_induced_star' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

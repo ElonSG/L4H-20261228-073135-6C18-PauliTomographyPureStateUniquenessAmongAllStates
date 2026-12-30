@@ -2,3 +2,5 @@ FourteenDiamondRadius
 FourteenAlignedDiamond
 FourteenDiamondTransport
 FourteenDiamondGraph
+FourteenStarRadius
+FourteenStarGraph

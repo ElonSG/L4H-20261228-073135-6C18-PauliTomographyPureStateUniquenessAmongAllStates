@@ -5,15 +5,17 @@ open Finset
 namespace PauliTomography
 namespace FourteenDiamond
 
-/-- In the Tutte geometry with seven singletons and an induced diamond
-after deletion, the rank-eight fourteen-omission separation is impossible. -/
-theorem fourteen_rank_eight_uda_of_induced_diamond {S : Set (PauliLabel 4)}
+/-- Apply a four-vertex active radius bound when the omission graph has
+seven singleton components alongside that induced graph. -/
+theorem fourteen_rank_eight_uda_of_induced_four {S : Set (PauliLabel 4)}
     (hUDP : pauliUDP S) (hCard : (omittedLabels S).card = 14)
     (hRank : (omittedCommutationMatrix S).rank = 8)
     (D : Set (omittedLabels S))
     (hSeven : (singletonComponents ((fourteenOmissionGraph S).induce Dᶜ)).ncard = 7)
     (q : Fin 4 ↪ (Dᶜ : Set (omittedLabels S)))
-    (hDiamond : ∀ i j, ((fourteenOmissionGraph S).induce Dᶜ).Adj (q i) (q j) ↔ DiamondEdge i j) :
+    (edge : Fin 4 → Fin 4 → Prop)
+    (hEdges : ∀ i j, ((fourteenOmissionGraph S).induce Dᶜ).Adj (q i) (q j) ↔ edge i j)
+    (hNeighbor : ∀ i, ∃ j, edge i j) (hRadius : FourBlockRadiusBound edge) :
     pauliUDA S := by
   classical
   let R := (fourteenOmissionGraph S).induce Dᶜ
@@ -42,10 +44,8 @@ theorem fourteen_rank_eight_uda_of_induced_diamond {S : Set (PauliLabel 4)}
     obtain ⟨c, _, rfl⟩ := Finset.mem_image.mp ha
     obtain ⟨i, _, he⟩ := Finset.mem_image.mp hr
     have hEq : q i = d c := Subtype.ext (Subtype.ext he)
-    obtain ⟨j, hj⟩ := (show ∀ i : Fin 4, ∃ j, DiamondEdge i j by
-      unfold DiamondEdge
-      decide) i
-    have hAdjacent : R.Adj (q i) (q j) := (hDiamond i j).mpr hj
+    obtain ⟨j, hj⟩ := hNeighbor i
+    have hAdjacent : R.Adj (q i) (q j) := (hEdges i j).mpr hj
     rw [hEq] at hAdjacent
     exact singletonComponentVertex_no_adj c (q j) hAdjacent
   have hComm : ∀ p ∈ A, ∀ b ∈ A ∪ univ.image r, commutationPairing p b = 0 := by
@@ -56,8 +56,21 @@ theorem fourteen_rank_eight_uda_of_induced_diamond {S : Set (PauliLabel 4)}
       exact not_not.mp (singletonComponentVertex_no_adj c (d a))
     · obtain ⟨i, _, rfl⟩ := Finset.mem_image.mp hb
       exact not_not.mp (singletonComponentVertex_no_adj c (q i))
-  exact fourteen_rank_eight_uda_of_seven_and_diamond hUDP hCard hRank A r hA hQ hAc
-    hSub hComm hDiamond
+  exact fourteen_rank_eight_uda_of_seven_and_four hUDP hCard hRank A r hA hQ hAc
+    hSub hComm edge hEdges hNeighbor hRadius
+
+/-- In the Tutte geometry with seven singletons and an induced diamond
+after deletion, the rank-eight fourteen-omission separation is impossible. -/
+theorem fourteen_rank_eight_uda_of_induced_diamond {S : Set (PauliLabel 4)}
+    (hUDP : pauliUDP S) (hCard : (omittedLabels S).card = 14)
+    (hRank : (omittedCommutationMatrix S).rank = 8)
+    (D : Set (omittedLabels S))
+    (hSeven : (singletonComponents ((fourteenOmissionGraph S).induce Dᶜ)).ncard = 7)
+    (q : Fin 4 ↪ (Dᶜ : Set (omittedLabels S)))
+    (hDiamond : ∀ i j, ((fourteenOmissionGraph S).induce Dᶜ).Adj (q i) (q j) ↔ DiamondEdge i j) :
+    pauliUDA S :=
+  fourteen_rank_eight_uda_of_induced_four hUDP hCard hRank D hSeven q DiamondEdge hDiamond
+    (by unfold DiamondEdge; decide) diamond_radius_bound
 
 end FourteenDiamond
 end PauliTomography

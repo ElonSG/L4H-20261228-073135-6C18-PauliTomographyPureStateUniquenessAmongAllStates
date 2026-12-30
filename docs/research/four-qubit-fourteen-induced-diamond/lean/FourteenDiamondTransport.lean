@@ -66,7 +66,7 @@ private theorem binary_span_finrank_le_four (A : Finset (PauliLabel 4))
 private theorem central_span_dimension (A : Finset (PauliLabel 4))
     (q : Fin 4 ↪ PauliLabel 4) (hAc : A.card = 7) (h0 : (0 : PauliLabel 4) ∉ A)
     (hAComm : ∀ p ∈ A, ∀ b ∈ A ∪ univ.image q, commutationPairing p b = 0)
-    (hne : commutationPairing (q 0) (q 2) ≠ 0) :
+    (hEdge : ∃ i j, commutationPairing (q i) (q j) ≠ 0) :
     Module.finrank (ZMod 2) (binarySpan A) = 3 := by
   have hIso := binary_span_isotropic A (fun p hp r hr => hAComm p hp r (mem_union_left _ hr))
   have hDim := binary_span_finrank_le_four A hIso
@@ -79,6 +79,7 @@ private theorem central_span_dimension (A : Finset (PauliLabel 4))
     omega
   have h4 : Module.finrank (ZMod 2) (binarySpan A) ≠ 4 := by
     intro h
+    obtain ⟨i, j, hne⟩ := hEdge
     have hOrth : binarySpan A = (pauliBilinForm 4).orthogonal (binarySpan A) := by
       apply Submodule.eq_of_le_of_finrank_le hIso
       rw [LinearMap.BilinForm.finrank_orthogonal (pauliBilinForm_nondegenerate 4), binary_finrank, h]
@@ -87,28 +88,29 @@ private theorem central_span_dimension (A : Finset (PauliLabel 4))
         hAComm p hp _ (mem_union_right _ (mem_image_of_mem q (mem_univ i))))
     apply hne
     rw [commutationPairing_eq_binary, ← pauliBilinForm_apply]
-    exact (hIso (hj 2)) _ (hj 0)
+    exact (hIso (hj j)) _ (hj i)
   omega
 
-/-- A four-qubit rank-eight family with fourteen omissions and seven
-omitted vertices commuting with each other and with a disjoint omitted
-diamond satisfies the original UDP implies UDA implication. -/
-theorem fourteen_rank_eight_uda_of_seven_and_diamond {S : Set (PauliLabel 4)}
+/-- The active graph radius bound transfers to the original four-qubit
+measurement family when seven commuting labels span the central sector. -/
+theorem fourteen_rank_eight_uda_of_seven_and_four {S : Set (PauliLabel 4)}
     (hUDP : pauliUDP S) (hCard : (omittedLabels S).card = 14)
     (hRank : (omittedCommutationMatrix S).rank = 8)
     (A : Finset (PauliLabel 4)) (q : Fin 4 ↪ PauliLabel 4)
     (hA : A ⊆ omittedLabels S) (hQ : ∀ i, q i ∈ omittedLabels S)
     (hAc : A.card = 7) (hDis : Disjoint A (univ.image q))
     (hComm : ∀ p ∈ A, ∀ b ∈ A ∪ univ.image q, commutationPairing p b = 0)
-    (hEdges : ∀ i j, commutationPairing (q i) (q j) ≠ 0 ↔ DiamondEdge i j) :
+    (edge : Fin 4 → Fin 4 → Prop)
+    (hEdges : ∀ i j, commutationPairing (q i) (q j) ≠ 0 ↔ edge i j)
+    (hNeighbor : ∀ i, ∃ j, edge i j) (hRadius : FourBlockRadiusBound edge) :
     pauliUDA S := by
   classical
   by_contra hbad
   have h0 : (0 : PauliLabel 4) ∉ A := fun h =>
     (mem_omittedLabels.mp (hA h)) (identity_retained_at_fourteen hUDP hbad hCard)
   have hIso := binary_span_isotropic A (fun p hp r hr => hComm p hp r (mem_union_left _ hr))
-  have hDim := central_span_dimension A q hAc h0 hComm
-    ((hEdges 0 2).mpr (by unfold DiamondEdge; decide))
+  obtain ⟨j, hj⟩ := hNeighbor 0
+  have hDim := central_span_dimension A q hAc h0 hComm ⟨0, j, (hEdges 0 j).mpr hj⟩
   obtain ⟨t, _, hFirst, hAxes⟩ := align_dimension_three_isotropic_tail_with_axes hDim hIso
   let d := t.map (frozenBinaryEquiv 4).symm
   let e := frozenTransvectionChain d
@@ -163,15 +165,31 @@ theorem fourteen_rank_eight_uda_of_seven_and_diamond {S : Set (PauliLabel 4)}
     change (frozenBinaryEquiv 4 (e b) i.succ).1 = 0
     rw [← rankEightZ_pairing, he, ← hx', binaryTransvectionChain_preserves]
     exact hBX
-  have hEdges' (i j : Fin 4) : commutationPairing (r i) (r j) ≠ 0 ↔ DiamondEdge i j := by
+  have hEdges' (i j : Fin 4) : commutationPairing (r i) (r j) ≠ 0 ↔ edge i j := by
     change commutationPairing (e (q i)) (e (q j)) ≠ 0 ↔ _
     rw [hPreserves]
     exact hEdges i j
-  exact aligned_diamond_not_one_positive
+  exact aligned_four_not_one_positive
     ((pauliUDP_signed_unitary_iff U e s hs hU S).mpr hUDP)
     ((omitted_card_image_eq e S).trans hCard)
     ((omitted_rank_image_eq e S hPreserves).trans hRank) hK C r hC hR
-    ((Finset.card_image_of_injective _ e.injective).trans hAc) hDis' hFirst' hTail' hEdges' hKPos
+    ((Finset.card_image_of_injective _ e.injective).trans hAc) hDis' hFirst' hTail'
+    edge hEdges' hNeighbor hRadius hKPos
+
+/-- A four-qubit rank-eight family with fourteen omissions and seven
+omitted vertices commuting with each other and with a disjoint omitted
+diamond satisfies the original UDP implies UDA implication. -/
+theorem fourteen_rank_eight_uda_of_seven_and_diamond {S : Set (PauliLabel 4)}
+    (hUDP : pauliUDP S) (hCard : (omittedLabels S).card = 14)
+    (hRank : (omittedCommutationMatrix S).rank = 8)
+    (A : Finset (PauliLabel 4)) (q : Fin 4 ↪ PauliLabel 4)
+    (hA : A ⊆ omittedLabels S) (hQ : ∀ i, q i ∈ omittedLabels S)
+    (hAc : A.card = 7) (hDis : Disjoint A (univ.image q))
+    (hComm : ∀ p ∈ A, ∀ b ∈ A ∪ univ.image q, commutationPairing p b = 0)
+    (hEdges : ∀ i j, commutationPairing (q i) (q j) ≠ 0 ↔ DiamondEdge i j) :
+    pauliUDA S :=
+  fourteen_rank_eight_uda_of_seven_and_four hUDP hCard hRank A q hA hQ hAc hDis hComm
+    DiamondEdge hEdges (by unfold DiamondEdge; decide) diamond_radius_bound
 
 end FourteenDiamond
 end PauliTomography

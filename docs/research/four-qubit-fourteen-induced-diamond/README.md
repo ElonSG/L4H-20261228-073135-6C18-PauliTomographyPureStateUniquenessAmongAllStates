@@ -16,14 +16,15 @@ where $\chi_z$ is the central Walsh character and $c_i$ is an omitted Pauli coef
 
 For an example of the graph and rank hypotheses, omit every nonidentity $I\otimes Z$ word on the three central qubits, the four labels $X_0,X_0Z_1,Y_0,Z_0$, and the three labels $X_1,X_2,X_3$. Deleting the last three vertices leaves the seven singletons and the diamond. The omitted labels include four conjugate $X_i,Z_i$ pairs, so the binary commutation rank is eight. For coefficients $(3,2,4,1)$ on the diamond labels, the radius square is $42$ when the first central coordinate is zero and $18$ when it is one.
 
-The four-cycle and three-leaf star in the same Tutte row are outside this theorem. The unrestricted frozen problem remains open in the topic.
+The four-cycle is outside this theorem. A companion result covers the three-leaf star in the same row. The unrestricted frozen problem remains open in the topic. [Star theorem](star.md)
 
 ## Verification
 
-Use the pinned Lean 4.35.0 environment and replay the thirteen-omission and fourteen-omission bundles first. The four new modules compile from fresh, hash-checked sources with warnings treated as errors and are then replayed in the Lean kernel. [Earlier replay](../four-qubit-fourteen-omissions/README.md) · [Verification](verification.tsv) · [Axiom report](axioms.txt)
+Use the pinned Lean 4.35.0 environment and replay the thirteen-omission, fourteen-omission and axis-zero bundles first. The four diamond modules and two companion star modules compile from fresh, hash-checked sources with warnings treated as errors and are then replayed in the Lean kernel. [Earlier replay](../four-qubit-fourteen-cube-common-axis-zero/README.md) · [Verification](verification.tsv) · [Axiom report](axioms.txt)
 
 ```sh
-sh replay.sh "$pinned_lake_environment" "$replayed_thirteen" "$replayed_fourteen" "$fresh_diamond"
+sh replay.sh "$pinned_lake_environment" "$replayed_thirteen" "$replayed_fourteen" \
+  "$replayed_axis_zero" "$fresh_diamond"
 ```
 
 The Codex GPT-6 older-literature agent formalized the diamond radius calculation, adapted the block and symplectic transport arguments to this four-vertex geometry, and connected the result to the actual omitted anticommutation graph. The proof reuses the research team's earlier three-active-label block argument, thirteen-omission bound, fourteen-omission nonzero-coordinate result and matching reduction. The original additions are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

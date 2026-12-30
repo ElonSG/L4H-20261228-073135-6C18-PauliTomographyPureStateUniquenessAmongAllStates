@@ -1,6 +1,7 @@
 import FourteenDiamondRadius
 import FourteenFrozenBoundary
 import RankEightPauliCube
+import CubeBlockMass
 
 open Matrix Finset
 
@@ -154,18 +155,26 @@ private theorem tail_pairing_ne_zero_iff (p q : PauliLabel 4)
     (letterBinary a).1 * (letterBinary b).2 + (letterBinary a).2 * (letterBinary b).1 ≠ 0 ↔
       a ≠ 0 ∧ b ≠ 0 ∧ a ≠ b by decide) (p 0) (q 0)
 
-private theorem diamond_nonzero_active (q : Fin 4 ↪ PauliLabel 4)
+private theorem nonzero_active (q : Fin 4 ↪ PauliLabel 4) (edge : Fin 4 → Fin 4 → Prop)
     (hTail : ∀ i (j : Fin 3), pauliFlip (q i) j.succ = 0)
-    (hEdges : ∀ i j, commutationPairing (q i) (q j) ≠ 0 ↔ DiamondEdge i j)
+    (hEdges : ∀ i j, commutationPairing (q i) (q j) ≠ 0 ↔ edge i j)
+    (hNeighbor : ∀ i, ∃ j, edge i j)
     (i : Fin 4) : q i 0 ≠ 0 := by
-  obtain ⟨j, hj⟩ := (show ∀ i : Fin 4, ∃ j, DiamondEdge i j by
-    unfold DiamondEdge
-    decide) i
+  obtain ⟨j, hj⟩ := hNeighbor i
   exact ((tail_pairing_ne_zero_iff _ _ (hTail i) (hTail j)).mp ((hEdges i j).mpr hj)).1
 
-/-- A one-positive kernel witness is impossible in the aligned
-seven-central-label and four-active-diamond geometry. -/
-theorem aligned_diamond_not_one_positive {S : Set (PauliLabel 4)}
+/-- Bounds on the block radii obtained from the four-vertex active graph. -/
+def FourBlockRadiusBound (edge : Fin 4 → Fin 4 → Prop) : Prop :=
+  ∀ (p : Fin 4 → ActiveAxis) (c : Fin 4 → ℝ) (z : Fin 4 → CentralThree),
+    (∀ i j, p i ≠ p j ↔ edge i j) → Function.Injective (fun i => (p i, z i)) →
+    (∀ i, c i ≠ 0) →
+    let r χ := Real.sqrt (∑ a : ActiveAxis, (activeCoordinate p c z χ a)^2)
+    ∃ R : ℝ, 0 < R ∧ (∀ χ, 0 < r χ) ∧ (∀ χ, r χ ≤ R) ∧
+      (4 ≤ (univ.filter fun χ => r χ = R).card ∨ 4 * R < ∑ χ, r χ)
+
+/-- The radius bound excludes a one-positive kernel witness with seven
+central labels and a four-label active graph. -/
+theorem aligned_four_not_one_positive {S : Set (PauliLabel 4)}
     (hUDP : pauliUDP S) (hCard : (omittedLabels S).card = 14)
     (hRank : (omittedCommutationMatrix S).rank = 8)
     {H : RegisterMatrix 4} (hH : InMeasurementKernel S H)
@@ -174,7 +183,9 @@ theorem aligned_diamond_not_one_positive {S : Set (PauliLabel 4)}
     (hAc : A.card = 7) (hDis : Disjoint A (univ.image q))
     (hA0 : ∀ p ∈ A, p 0 = 0)
     (hTail : ∀ p ∈ A ∪ univ.image q, ∀ i : Fin 3, pauliFlip p i.succ = 0)
-    (hEdges : ∀ i j, commutationPairing (q i) (q j) ≠ 0 ↔ DiamondEdge i j) :
+    (edge : Fin 4 → Fin 4 → Prop)
+    (hEdges : ∀ i j, commutationPairing (q i) (q j) ≠ 0 ↔ edge i j)
+    (hNeighbor : ∀ i, ∃ j, edge i j) (hRadius : FourBlockRadiusBound edge) :
     positiveCount hH.1 ≠ 1 := by
   classical
   intro hInertia
@@ -203,7 +214,7 @@ theorem aligned_diamond_not_one_positive {S : Set (PauliLabel 4)}
     exact fun _ hp hj => (Finset.mem_sdiff.mp hj).2 hp
   have hQTail (i : Fin 4) (j : Fin 3) : pauliFlip (q i) j.succ = 0 :=
     hTail _ (Finset.mem_union_right _ (Finset.mem_image_of_mem q (mem_univ i))) j
-  have hActive := diamond_nonzero_active q hQTail hEdges
+  have hActive := nonzero_active q edge hQTail hEdges hNeighbor
   let p (i : Fin 4) : ActiveAxis := ⟨(q i 0).val - 1, by
     have h := (q i 0).isLt
     omega⟩
@@ -212,29 +223,23 @@ theorem aligned_diamond_not_one_positive {S : Set (PauliLabel 4)}
     have h : 0 < (q i 0).val := Nat.pos_of_ne_zero (fun h => hActive i (Fin.ext h))
     change (q i 0).val - 1 + 1 = (q i 0).val
     omega
-  have hPair (i j : Fin 4) : p i ≠ p j ↔ DiamondEdge i j := by
+  have hPair (i j : Fin 4) : p i ≠ p j ↔ edge i j := by
     rw [← hEdges, tail_pairing_ne_zero_iff _ _ (hQTail i) (hQTail j)]
     rw [← hP i, ← hP j]
     simp
-  have hp01 : p 0 = p 1 := by
-    have h : ¬ DiamondEdge 0 1 := by unfold DiamondEdge; decide
-    exact not_not.mp (fun hn => h ((hPair 0 1).mp hn))
-  have hp02 := (hPair 0 2).mpr (by unfold DiamondEdge; decide)
-  have hp03 := (hPair 0 3).mpr (by unfold DiamondEdge; decide)
-  have hp23 := (hPair 2 3).mpr (by unfold DiamondEdge; decide)
   let z (i : Fin 4) := tail (q i)
-  have hz : z 0 ≠ z 1 := by
-    intro he
-    have hEq : q 0 = q 1 := by
-      rw [← tail_diagonal_labels (q 0) (hQTail 0), ← tail_diagonal_labels (q 1) (hQTail 1)]
-      have ha : q 0 0 = q 1 0 := by rw [← hP 0, ← hP 1, hp01]
-      rw [ha]
-      exact congrArg (singleActiveCentralLabel fun _ => q 1 0) he
-    exact (by decide : (0 : Fin 4) ≠ 1) (q.injective hEq)
+  have hInj : Function.Injective (fun i => (p i, z i)) := by
+    intro i j h
+    apply q.injective
+    rw [← tail_diagonal_labels (q i) (hQTail i), ← tail_diagonal_labels (q j) (hQTail j)]
+    have hp : p i = p j := congrArg Prod.fst h
+    have hz : tail (q i) = tail (q j) := congrArg Prod.snd h
+    have ha : q i 0 = q j 0 := by rw [← hP i, ← hP j, hp]
+    rw [ha, hz]
   let c (i : Fin 4) := (observableCoordinate H (q i)).re
-  have hc : c 2 ≠ 0 := by
+  have hc (i : Fin 4) : c i ≠ 0 := by
     intro h
-    have hNZ := all_fourteen_kernel_coordinates_nonzero hUDP hCard hH hInertia _ (hQ 2)
+    have hNZ := all_fourteen_kernel_coordinates_nonzero hUDP hCard hH hInertia _ (hQ i)
     exact hNZ ((observableCoordinate_ofReal hH.1 _).symm.trans (by simp [c, h]))
   let t (χ : CentralThree) := ∑ a ∈ A, (observableCoordinate H a).re * binaryWalsh (tail a) χ
   let d (χ : CentralThree) := ∑ i, (activeCoordinate p c z χ i)^2
@@ -292,23 +297,51 @@ theorem aligned_diamond_not_one_positive {S : Set (PauliLabel 4)}
         rw [hh, sectorParity_add_unit] at hSame
         exact binary_no_add_one _ hSame
       rw [Matrix.smul_apply, block_entry_zero_of_different_tails _ _ _ _ _ he, smul_zero]
-  obtain ⟨R, hR, hPos, hMax, hMost⟩ :=
-    diamond_four_term_radius p c z hp01 hp02 hp03 hp23 hz hc
   let r (χ : CentralThree) := Real.sqrt (d χ)
-  have hUpper (χ : CentralThree) : r χ ≤ Real.sqrt R := Real.sqrt_le_sqrt (hMax χ)
-  have hCount : 4 ≤ (univ.filter fun χ => r χ = Real.sqrt R).card := by
-    apply hMost.trans (Finset.card_le_card _)
-    intro χ hχ
-    exact Finset.mem_filter.mpr ⟨mem_univ _, congrArg Real.sqrt (Finset.mem_filter.mp hχ).2⟩
+  obtain ⟨R, hR, hPos, hMax, hBound⟩ := hRadius p c z hPair hInj hc
   have hB' (χ : CentralThree) := two_matrix_trace_det
     (H.submatrix (fun a => physicalIndex (a, χ)) (fun a => physicalIndex (a, χ)))
     (t χ) (activeCoordinate p c z χ) (hBlock χ)
   have hDet (χ : CentralThree) : (H.submatrix (fun a => physicalIndex (a, χ))
       (fun a => physicalIndex (a, χ))).det.re = (t χ)^2 - (r χ)^2 := by
-    rw [(hB' χ).2, Real.sq_sqrt (hPos χ).le]
-  exact eight_sparse_blocks_not_one_positive (by decide) physicalIndex colour H hH.1 hH.2.1 hCross
-    t r (Real.sqrt R) (Real.sqrt_pos.mpr hR) (fun χ => Real.sqrt_pos.mpr (hPos χ))
-    hUpper hCount (fun χ => (hB' χ).1) hDet hInertia
+    rw [(hB' χ).2, Real.sq_sqrt (Finset.sum_nonneg (fun i _ => sq_nonneg _))]
+  rcases hBound with hMost | hMass
+  · exact eight_sparse_blocks_not_one_positive (by decide) physicalIndex colour H hH.1 hH.2.1 hCross
+      t r R hR hPos hMax hMost (fun χ => (hB' χ).1) hDet hInertia
+  · exact CubeMass.two_colour_blocks_not_one_positive_of_mass physicalIndex colour H hH.1 hH.2.1
+      hCross t r R hR hPos hMax hMass (fun χ => (hB' χ).1) hDet hInertia
+
+theorem diamond_radius_bound : FourBlockRadiusBound DiamondEdge := by
+  classical
+  intro p c z hPair hInj hc
+  have h01 : p 0 = p 1 := by
+    have h : ¬ DiamondEdge 0 1 := by unfold DiamondEdge; decide
+    exact not_not.mp (fun hn => h ((hPair 0 1).mp hn))
+  have h02 := (hPair 0 2).mpr (by unfold DiamondEdge; decide)
+  have h03 := (hPair 0 3).mpr (by unfold DiamondEdge; decide)
+  have h23 := (hPair 2 3).mpr (by unfold DiamondEdge; decide)
+  have hz : z 0 ≠ z 1 := fun h => (by decide : (0 : Fin 4) ≠ 1) (hInj (Prod.ext h01 h))
+  obtain ⟨R, hR, hPos, hMax, hMost⟩ := diamond_four_term_radius p c z h01 h02 h03 h23 hz (hc 2)
+  refine ⟨Real.sqrt R, Real.sqrt_pos.mpr hR, fun χ => Real.sqrt_pos.mpr (hPos χ),
+    fun χ => Real.sqrt_le_sqrt (hMax χ), Or.inl ?_⟩
+  apply hMost.trans (Finset.card_le_card _)
+  intro χ hχ
+  exact Finset.mem_filter.mpr ⟨mem_univ _, congrArg Real.sqrt (Finset.mem_filter.mp hχ).2⟩
+
+/-- The aligned diamond geometry admits no one-positive kernel witness. -/
+theorem aligned_diamond_not_one_positive {S : Set (PauliLabel 4)}
+    (hUDP : pauliUDP S) (hCard : (omittedLabels S).card = 14)
+    (hRank : (omittedCommutationMatrix S).rank = 8)
+    {H : RegisterMatrix 4} (hH : InMeasurementKernel S H)
+    (A : Finset (PauliLabel 4)) (q : Fin 4 ↪ PauliLabel 4)
+    (hA : A ⊆ omittedLabels S) (hQ : ∀ i, q i ∈ omittedLabels S)
+    (hAc : A.card = 7) (hDis : Disjoint A (univ.image q))
+    (hA0 : ∀ p ∈ A, p 0 = 0)
+    (hTail : ∀ p ∈ A ∪ univ.image q, ∀ i : Fin 3, pauliFlip p i.succ = 0)
+    (hEdges : ∀ i j, commutationPairing (q i) (q j) ≠ 0 ↔ DiamondEdge i j) :
+    positiveCount hH.1 ≠ 1 :=
+  aligned_four_not_one_positive hUDP hCard hRank hH A q hA hQ hAc hDis hA0 hTail
+    DiamondEdge hEdges (by unfold DiamondEdge; decide) diamond_radius_bound
 
 end FourteenDiamond
 end PauliTomography
