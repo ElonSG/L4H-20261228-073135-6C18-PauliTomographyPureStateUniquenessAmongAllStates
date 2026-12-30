@@ -1,0 +1,10 @@
+'PauliTomography.FourteenDiamond.diamond_four_term_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliTomography.FourteenDiamond.aligned_diamond_not_one_positive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PauliTomography.FourteenDiamond.fourteen_rank_eight_uda_of_seven_and_diamond' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PauliTomography.FourteenDiamond.fourteen_rank_eight_uda_of_induced_diamond' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
